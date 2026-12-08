@@ -20,11 +20,12 @@ Every change you save goes live on the website straight away.
 | Role | Can edit |
 |---|---|
 | President | Everything, plus Exec access, Activity log, Handover & backup |
+| Vice President | All six editing sections (not the president tools) |
 | Secretary | Club settings, Guides |
 | Treasurer | Own profile only |
 | Events & Community Officer | Events |
 | Social Media & Outreach Officer | Events, Useful links, Instagram photos |
-| Wellbeing & Equity Officer | Guides, Useful links |
+| Advocacy & Wellbeing Officer | Guides, Useful links |
 
 The president can change any of these at any time.
 
@@ -48,7 +49,7 @@ The president can change any of these at any time.
 - Add an exec with their Google email, name and role. Ticking a role fills in suggested permissions.
 - Tick **Create a Meet the team profile** so they can fill in their own profile.
 - Change permissions, change roles (this updates Meet the team too), make someone a co-president, or remove access instantly.
-- There must always be at least one president, so you can't remove the last one by accident.
+- If you try to remove the last president, the dashboard warns you first. The club Google account can always fix it.
 
 **Activity log:** the last 100 changes, showing who made each one and when. Nobody can edit or delete entries.
 

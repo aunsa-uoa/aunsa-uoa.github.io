@@ -16,22 +16,23 @@ const SECTIONS = [
   { key: 'guides', label: 'Guides', help: 'Resource guides' },
   { key: 'links', label: 'Useful links', help: 'Links on the Resources page' },
   { key: 'instagram', label: 'Instagram photos', help: 'Photos on the home page' },
-  { key: 'site', label: 'Club settings', help: 'Linktree, email, intro, banner' }
+  { key: 'site', label: 'Club settings', help: 'Linktree, email, intro and links' }
 ];
 const ALL_PERMS = Object.fromEntries(SECTIONS.map((s) => [s.key, true]));
 const NO_PERMS = Object.fromEntries(SECTIONS.map((s) => [s.key, false]));
 
 const ROLES = [
-  'President', 'Secretary', 'Treasurer', 'Events & Community Officer',
-  'Social Media & Outreach Officer', 'Wellbeing & Equity Officer'
+  'President', 'Vice President', 'Secretary', 'Treasurer', 'Events & Community Officer',
+  'Social Media & Outreach Officer', 'Advocacy & Wellbeing Officer'
 ];
 const ROLE_DEFAULTS = {
   'President': ALL_PERMS,
+  'Vice President': { events: true, team: true, guides: true, links: true, instagram: true, site: true },
   'Secretary': { site: true, guides: true },
   'Treasurer': {},
   'Events & Community Officer': { events: true },
   'Social Media & Outreach Officer': { instagram: true, events: true, links: true },
-  'Wellbeing & Equity Officer': { guides: true, links: true }
+  'Advocacy & Wellbeing Officer': { guides: true, links: true }
 };
 
 /* ---------- Small helpers ---------- */
@@ -470,7 +471,7 @@ const PROFILE_FIELDS = [
   { name: 'study', label: 'What you study', help: 'Optional. For example: Psychology, third year' },
   { name: 'bio', label: 'Short bio', type: 'textarea' },
   { name: 'photo', label: 'Profile photo', type: 'image', max: 700, help: 'Optional. Square photos work best. Leave empty to show your initial.' },
-  { name: 'color', label: 'Card colour', type: 'select', options: ['Automatic (from role)', 'Purple', 'Blue', 'Green', 'Orange', 'Pink', 'Yellow'], help: 'Automatic uses the role colour: President purple, Secretary blue, Treasurer green, Events & Community orange, Social Media & Outreach pink, Wellbeing & Equity yellow.' }
+  { name: 'color', label: 'Card colour', type: 'select', options: ['Automatic (from role)', 'Purple', 'Blue', 'Green', 'Orange', 'Pink', 'Yellow'], help: 'Automatic uses the role colour: President and Vice President purple, Secretary blue, Treasurer green, Events & Community orange, Social Media & Outreach pink, Advocacy & Wellbeing yellow.' }
 ];
 
 function formatDay(iso) {

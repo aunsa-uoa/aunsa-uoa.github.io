@@ -382,7 +382,7 @@
     if (role.indexOf('treasurer') !== -1) return 'green';
     if (role.indexOf('event') !== -1) return 'orange';
     if (role.indexOf('social') !== -1 || role.indexOf('outreach') !== -1) return 'pink';
-    if (role.indexOf('wellbeing') !== -1 || role.indexOf('equity') !== -1) return 'yellow';
+    if (role.indexOf('wellbeing') !== -1 || role.indexOf('advocacy') !== -1 || role.indexOf('equity') !== -1) return 'yellow';
     return TONES[index % TONES.length];
   }
 
