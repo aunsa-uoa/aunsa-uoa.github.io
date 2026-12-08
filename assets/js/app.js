@@ -373,9 +373,10 @@
 
   /* Card colour: the one chosen in the dashboard, otherwise picked from the role. */
   var TONES = ['purple', 'blue', 'green', 'orange', 'pink', 'yellow'];
+  var ALL_TONES = ['red', 'orange', 'yellow', 'lime', 'green', 'teal', 'light-blue', 'blue', 'navy', 'purple', 'lavender', 'pink', 'brown', 'grey', 'black'];
   function toneFor(member, index) {
-    var chosen = String(member.color || '').toLowerCase();
-    if (TONES.indexOf(chosen) !== -1) return chosen;
+    var chosen = String(member.color || '').trim().toLowerCase().replace(/\s+/g, '-');
+    if (ALL_TONES.indexOf(chosen) !== -1) return chosen;
     var role = String(member.role || '').toLowerCase();
     if (role.indexOf('president') !== -1) return 'purple';
     if (role.indexOf('secretary') !== -1) return 'blue';

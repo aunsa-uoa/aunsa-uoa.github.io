@@ -149,3 +149,8 @@ body.admin { background: var(--bg); }
 }
 .toast.show { opacity: 1; }
 .toast.error { background: #a3261b; }
+
+/* Card colour preview next to the colour picker */
+.colour-swatch { display: inline-block; width: 2.4rem; height: 2.4rem; border-radius: 10px; border: 2px solid var(--line, #e1dcef); flex: none; }
+.colour-row { display: flex; align-items: center; gap: 0.6rem; }
+.colour-row select { max-width: 18rem; }

@@ -303,8 +303,26 @@ function formHTML(fields, data, opts) {
     '<button class="btn btn-outline" type="button" data-cancel>Cancel</button></div></form>';
 }
 
+const CARD_COLOURS = { red: '#d93636', orange: '#f08a24', yellow: '#f6c945', lime: '#9ccc3d', green: '#2e9e5b', teal: '#14998f', 'light blue': '#6cb8f0', blue: '#1565c0', navy: '#1f2f6b', purple: '#7b4bd8', lavender: '#b9a2ee', pink: '#e5559a', brown: '#8a5a3b', grey: '#7b8094', black: '#1b2240' };
+
 function wireForm(root, fields, onSubmit, onCancel) {
   const form = $('form', root);
+  const colourSelect = form.elements.color;
+  if (colourSelect && colourSelect.tagName === 'SELECT') {
+    const swatch = document.createElement('span');
+    swatch.className = 'colour-swatch';
+    swatch.setAttribute('aria-hidden', 'true');
+    const row = document.createElement('div');
+    row.className = 'colour-row';
+    colourSelect.insertAdjacentElement('beforebegin', row);
+    row.append(colourSelect, swatch);
+    const paint = () => {
+      const c = CARD_COLOURS[colourSelect.value.toLowerCase()];
+      swatch.style.background = c || 'repeating-linear-gradient(45deg, #ddd 0 6px, #fff 6px 12px)';
+      swatch.title = c ? colourSelect.value : 'Automatic';
+    };
+    colourSelect.addEventListener('change', paint); paint();
+  }
   hydrateImages(form);
 
   $$('[data-image-field]', form).forEach((wrap) => {
@@ -471,7 +489,7 @@ const PROFILE_FIELDS = [
   { name: 'study', label: 'What you study', help: 'Optional. For example: Psychology, third year' },
   { name: 'bio', label: 'Short bio', type: 'textarea' },
   { name: 'photo', label: 'Profile photo', type: 'image', max: 700, help: 'Optional. Square photos work best. Leave empty to show your initial.' },
-  { name: 'color', label: 'Card colour', type: 'select', options: ['Automatic (from role)', 'Purple', 'Blue', 'Green', 'Orange', 'Pink', 'Yellow'], help: 'Automatic uses the role colour: President and Vice President purple, Secretary blue, Treasurer green, Events & Community orange, Social Media & Outreach pink, Advocacy & Wellbeing yellow.' }
+  { name: 'color', label: 'Card colour', type: 'select', options: ['Automatic (from role)', 'Red', 'Orange', 'Yellow', 'Lime', 'Green', 'Teal', 'Light blue', 'Blue', 'Navy', 'Purple', 'Lavender', 'Pink', 'Brown', 'Grey', 'Black'], help: 'Pick any colour, or Automatic to use the role colour: President and Vice President purple, Secretary blue, Treasurer green, Events & Community orange, Social Media & Outreach pink, Advocacy & Wellbeing yellow.' }
 ];
 
 function formatDay(iso) {

@@ -378,6 +378,15 @@ a:hover { text-decoration-thickness: 0.16em; }
 .tone-orange { --tone: #f08a24; --tone-pill: #b85710; --tone-pill-ink: #fff; --tone-ink: #b85710; }
 .tone-pink   { --tone: #e5559a; --tone-pill: #c2286f; --tone-pill-ink: #fff; --tone-ink: #c2286f; }
 .tone-yellow { --tone: #f6c945; --tone-pill: #f6c945; --tone-pill-ink: #1b2240; --tone-ink: #8a6400; }
+.tone-red        { --tone: #d93636; --tone-pill: #b42323; --tone-pill-ink: #fff; --tone-ink: #b42323; }
+.tone-lime       { --tone: #9ccc3d; --tone-pill: #9ccc3d; --tone-pill-ink: #1b2240; --tone-ink: #4d7010; }
+.tone-teal       { --tone: #14998f; --tone-pill: #0e7a72; --tone-pill-ink: #fff; --tone-ink: #0e7a72; }
+.tone-light-blue { --tone: #6cb8f0; --tone-pill: #6cb8f0; --tone-pill-ink: #1b2240; --tone-ink: #1d6fa8; }
+.tone-navy       { --tone: #1f2f6b; --tone-pill: #1f2f6b; --tone-pill-ink: #fff; --tone-ink: #1f2f6b; }
+.tone-lavender   { --tone: #b9a2ee; --tone-pill: #b9a2ee; --tone-pill-ink: #1b2240; --tone-ink: #6a3cc4; }
+.tone-brown      { --tone: #8a5a3b; --tone-pill: #7a4c2f; --tone-pill-ink: #fff; --tone-ink: #7a4c2f; }
+.tone-grey       { --tone: #7b8094; --tone-pill: #5d6276; --tone-pill-ink: #fff; --tone-ink: #5d6276; }
+.tone-black      { --tone: #1b2240; --tone-pill: #1b2240; --tone-pill-ink: #fff; --tone-ink: #1b2240; }
 
 .member-top { height: 5.5rem; background: var(--tone, var(--purple)); }
 .member-photo {
